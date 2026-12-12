@@ -21,6 +21,7 @@ window.addEventListener("load", () => {
     ["[data-en-content]", "content", "enContent"],
     ["[data-en-placeholder]", "placeholder", "enPlaceholder"],
     ["[data-en-alt]", "alt", "enAlt"],
+    ["[data-en-title]", "title", "enTitle"],
     ["[data-en-aria-label]", "aria-label", "enAriaLabel"]
   ].flatMap(([selector, attribute, dataKey]) => {
     const originals = new WeakMap();

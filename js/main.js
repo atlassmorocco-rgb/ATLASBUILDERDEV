@@ -226,31 +226,7 @@ window.addEventListener("load", () => {
   }
 
   const carouselSettings = {
-    guineePortraits: {
-      directory: "guinee",
-      images: [
-        "Guinee03", "Guinee05", "Guinee17", "Guinee18", "Guinee24",
-        "Guinee26", "Guinee27", "Guinee28", "Guinee29", "Guinee30",
-        "Guinee31", "Guinee32", "Guinee33"
-      ],
-      description: {
-        fr: "Grande mosquée et dépendances à Conakry, en Guinée",
-        en: "Grand mosque and ancillary buildings in Conakry, Guinea"
-      }
-    },
-    turkmenistan: {
-      directory: "turkmenistan-academy",
-      images: [
-        "DSC02132", "DSC02134", "DSC02143", "DSC02145", "DSC02147",
-        "DSC02148", "DSC02153", "DSC02154", "DSC02156", "DSC02157"
-      ],
-      description: {
-        fr: "Chantier de l’Académie des beaux-arts au Turkménistan",
-        en: "Construction of the Academy of Arts in Turkmenistan"
-      }
-    },
     tradi: {
-      directory: "tradi",
       images: [
         "Platre01.jpeg", "Platre02.jpeg", "Platr03.jpeg", "Zelije01.jpeg", "Bois01.jpeg",
         "Bois02.jpeg", "Bois03.jpeg", "Tadelakt01.jpeg", "Tadelakt02.jpeg", "Tadelakt03.jpeg",
@@ -262,10 +238,9 @@ window.addEventListener("load", () => {
       }
     },
     grosOeuvre: {
-      directory: "gros-oeuvre",
       images: [
         "2014-02-12 09.45.12.jpg", "2014-02-19 09.30.47.jpg", "Asie01.jpeg", "Asie02.jpeg",
-        "Chantier de construction sous ciel bleu.png", "DSC02134.JPG", "Excavation01.jpeg",
+        "Chantier de construction sous ciel bleu.png", "Excavation01.jpeg",
         "Fondations.jpeg", "IMG-20171213-WA0015.jpg", "IMG-20171214-WA0010.jpg"
       ],
       description: {
@@ -274,9 +249,8 @@ window.addEventListener("load", () => {
       }
     },
     lotTechnique: {
-      directory: "lot-technique",
       images: [
-        "image.jpeg", "image02.jpeg", "image03.jpeg", "image04.jpeg", "image05.jpeg",
+        "image.jpeg", "image02.jpeg", "lot-technique-image03.jpeg", "image04.jpeg", "image05.jpeg",
         "image06.jpeg", "image07.jpeg", "image08.jpeg", "image09.jpeg", "image10.jpeg",
         "image11.jpeg", "image12.jpeg", "image13.jpeg", "image14.jpeg", "image15.jpeg",
         "image16.jpeg", "image17.jpeg", "image18.jpeg"
@@ -287,7 +261,6 @@ window.addEventListener("load", () => {
       }
     },
     locauxTechniqueServices: {
-      directory: "locaux-technique-services",
       images: [
         "Building Foundations Under Construction-5.png", "Building Foundations Under Construction-6.png",
         "Concrete Foundation Construction Site-2.png", "Concrete Foundation Grid with Rebar Columns-7.png",
@@ -295,7 +268,7 @@ window.addEventListener("load", () => {
         "Rebar Foundations Under Construction-10.png", "Rebar Grid Foundation Construction Site-3.png",
         "Reinforced Concrete Foundation Site-11.png", "Urban Building Foundation Excavation-4.png",
         "image001.jpeg", "image002.jpeg", "image003.jpeg", "image004.jpeg",
-        "image03.jpeg", "image2.jpeg", "image4.jpeg", "image5.jpeg", "image6.jpeg", "image7.jpeg"
+        "locaux-technique-services-image03.jpeg", "image2.jpeg", "image4.jpeg", "image5.jpeg", "image6.jpeg", "image7.jpeg"
       ],
       description: {
         fr: "Travaux de construction des locaux techniques et de service",
@@ -303,7 +276,6 @@ window.addEventListener("load", () => {
       }
     },
     assazag: {
-      directory: "zag",
       images: [
         "20161225_165203", "20161225_165314", "20161225_165543",
         "20161225_165712", "20161225_165716", "20161225_165718",
@@ -345,7 +317,7 @@ window.addEventListener("load", () => {
 
       const image = document.createElement("img");
       const fileName = name.includes(".") ? name : `${name}.jpg`;
-      image.src = `images/${settings.directory}/${fileName}`;
+      image.src = `images/${fileName}`;
       image.dataset.altFr = name.startsWith("3Ds/")
         ? "Vue 3D du projet de villa à Nouakchott"
         : `${settings.description.fr} — image ${index + 1}`;

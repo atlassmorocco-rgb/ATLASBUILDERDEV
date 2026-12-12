@@ -162,7 +162,7 @@ body {
   color: var(--soft-white);
   background:
     linear-gradient(110deg, rgba(16, 36, 55, 0.68), rgba(16, 36, 55, 0.3)),
-    url("../images/Background4.jpg") center 48% / cover no-repeat,
+    url("../images/background4.jpg") center 48% / cover no-repeat,
     linear-gradient(135deg, #7b8790, #263d4d);
 }
 
@@ -918,7 +918,7 @@ body {
 .portfolio-hero {
   background:
     linear-gradient(110deg, rgba(16, 36, 55, 0.7), rgba(16, 36, 55, 0.38)),
-    url("../images/Background4.jpg") center 48% / cover no-repeat,
+    url("../images/background4.jpg") center 48% / cover no-repeat,
     linear-gradient(135deg, #7b8790, #263d4d);
 }
 

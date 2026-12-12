@@ -54,9 +54,6 @@ window.addEventListener("load", () => {
           : (isOpen ? "Fermer le menu" : "Ouvrir le menu")
       );
     }
-    document.querySelectorAll("title[data-en]").forEach((element) => {
-      element.textContent = language === "en" ? element.dataset.en : frenchMarkup.get(element);
-    });
     languageButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });

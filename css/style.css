@@ -418,7 +418,18 @@ body {
 
 .realisations-action {
   margin-top: 32px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.realisations-action .btn-gold {
+  width: min(100%, 184px);
+  justify-self: end;
+}
+
+.realisations-action .btn-gold:nth-child(2) {
+  justify-self: start;
 }
 
 .project-card {
@@ -1174,15 +1185,38 @@ body {
 
 .footer-column p {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   line-height: 1.6;
 }
 
 .footer-column a:not(.brand) {
   color: var(--footer-text);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.footer-contact-item > span {
+  min-width: 0;
+}
+
+.footer-contact-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .footer-column a:not(.brand):hover,
@@ -1215,7 +1249,12 @@ body {
 
 .footer-bottom p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.65rem;
+}
+
+.footer-bottom .footer-legal-details {
+  margin-top: 6px;
+  color: var(--gold);
 }
 
 @media (min-width: 861px) and (max-width: 1150px) {
@@ -1259,6 +1298,11 @@ body {
   .entreprise-heading,
   .compact-director {
     grid-template-columns: 1fr;
+  }
+
+  .realisations-action .btn-gold,
+  .realisations-action .btn-gold:nth-child(2) {
+    justify-self: center;
   }
 
   .international-grid {
@@ -1327,6 +1371,7 @@ body {
   .craft-benefits,
   .reference-list,
   .realisations-content,
+  .realisations-action,
   .portfolio-image-grid,
   .before-after-grid {
     grid-template-columns: 1fr;
@@ -1452,17 +1497,42 @@ body {
   }
 
   body.menu-ready .nav-links a:not(.btn-gold) {
-    padding: 12px 14px;
+    padding: 10px 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.7rem;
   }
 
   body.menu-ready .nav-links .btn-gold {
     margin: 8px;
+    font-size: 0.7rem;
   }
 
   body.menu-ready .language-switch {
     align-self: center;
     margin: 8px;
+  }
+
+  .footer-column .footer-navigation-links a {
+    font-size: 0.7rem;
+  }
+
+  .footer-column.footer-quick-navigation {
+    align-items: stretch;
+    overflow-x: auto;
+  }
+
+  .footer-navigation-links {
+    width: max-content;
+    min-width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .footer-navigation-links a {
+    flex: 0 0 auto;
+  }
+
+  .footer-navigation-links a + a::before {
+    margin: 0 8px;
   }
 }
 
@@ -1537,6 +1607,7 @@ body {
   .carousel-track {
     transition: none;
   }
+
 }
 
 .career-hero {
@@ -1639,10 +1710,48 @@ body {
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
+.construction-status-card {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 28px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid rgba(16, 36, 55, 0.12);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 12px 30px rgba(16, 36, 55, 0.08);
+}
+
+.construction-spinner {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border: 3px solid rgba(198, 161, 91, 0.24);
+  border-top-color: var(--gold);
+  border-right-color: var(--navy);
+  border-radius: 50%;
+  animation: construction-spin 0.9s linear infinite;
+}
+
+@keyframes construction-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .construction-spinner {
+    animation: none;
+  }
+}
+
 .portfolio-construction-message {
-  margin: 0 0 28px;
+  margin: 0;
   color: var(--text);
-  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
   line-height: 1.6;
 }
 

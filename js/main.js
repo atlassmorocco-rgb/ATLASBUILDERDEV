@@ -1,6 +1,9 @@
 window.addEventListener("load", () => {
   document.body.classList.add("page-loaded");
-  let currentLanguage = document.documentElement.lang === "en" ? "en" : "fr";
+  const savedLanguage = window.localStorage.getItem("atlas-builder-language");
+  let currentLanguage = savedLanguage === "en" || (
+    savedLanguage !== "fr" && document.documentElement.lang === "en"
+  ) ? "en" : "fr";
 
   document.addEventListener("contextmenu", (event) => {
     if (event.target instanceof HTMLImageElement) event.preventDefault();
@@ -34,6 +37,7 @@ window.addEventListener("load", () => {
   const languageSwitch = document.querySelector(".language-switch");
   const setLanguage = (language) => {
     currentLanguage = language;
+    window.localStorage.setItem("atlas-builder-language", language);
     document.documentElement.lang = language;
     translatableElements.forEach((element) => {
       element.innerHTML = language === "en" ? element.dataset.en : frenchMarkup.get(element);
